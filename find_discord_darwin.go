@@ -55,12 +55,42 @@ func ParseDiscord(p, branch string) *DiscordInstall {
 
 func FindDiscords() []any {
 	var discords []any
-	bases := []string{
+	supportBase := path.Join(os.Getenv("HOME"), "Library/Application Support")
+	applications := []string{
 		"/Applications",
 		path.Join(os.Getenv("HOME"), "Applications"),
 	}
 	for branch, dirname := range macosNames {
-		for _, base := range bases {
+		branchDir := "discord" + branch
+		if branch == "stable" {
+			branchDir = "discord"
+		}
+
+		dir := path.Join(supportBase, branchDir)
+		entries, err := os.ReadDir(dir)
+		if err != nil && !os.IsNotExist(err) {
+			Log.Warn("Failed to list Discord installs:", err)
+		}
+
+		foundInSupport := false
+		for _, entry := range entries {
+			if !strings.HasPrefix(entry.Name(), "app-") {
+				continue
+			}
+
+			p := path.Join(dir, entry.Name(), dirname)
+			if discord := ParseDiscord(p, branch); discord != nil {
+				Log.Debug("Found Discord Install at", p)
+				discords = append(discords, discord)
+				foundInSupport = true
+			}
+		}
+
+		if foundInSupport {
+			continue
+		}
+
+		for _, base := range applications {
 			p := path.Join(base, dirname)
 			if discord := ParseDiscord(p, branch); discord != nil {
 				Log.Debug("Found Discord Install at", p)
