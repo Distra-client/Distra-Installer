@@ -118,7 +118,10 @@ func (di *DiscordInstall) patch() error {
 	}
 
 	PreparePatch(di)
+	return di.withQuarantinePreserved(di.injectVencord)
+}
 
+func (di *DiscordInstall) injectVencord() error {
 	if di.isPatched {
 		Log.Info(di.path, "is already patched. Unpatching first...")
 		if err := di.unpatch(); err != nil {

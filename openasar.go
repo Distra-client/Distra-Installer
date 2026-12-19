@@ -65,7 +65,10 @@ func (di *DiscordInstall) IsOpenAsar() (retBool bool) {
 
 func (di *DiscordInstall) InstallOpenAsar() error {
 	PreparePatch(di)
+	return di.withQuarantinePreserved(di.replaceWithOpenAsar)
+}
 
+func (di *DiscordInstall) replaceWithOpenAsar() error {
 	if di.IsOpenAsar() {
 		return errors.New("OpenAsar is already installed")
 	}
@@ -106,13 +109,12 @@ func (di *DiscordInstall) InstallOpenAsar() error {
 		return err
 	}
 
-	_, copyErr := io.Copy(outFile, res.Body)
-	closeErr := outFile.Close()
-	if copyErr != nil {
-		return copyErr
+	if _, err = io.Copy(outFile, res.Body); err != nil {
+		_ = outFile.Close()
+		return err
 	}
-	if closeErr != nil {
-		return closeErr
+	if err := outFile.Close(); err != nil {
+		return err
 	}
 
 	restoreOnFailure = false
