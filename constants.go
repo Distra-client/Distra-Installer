@@ -11,14 +11,14 @@ import (
 	"image/color"
 )
 
-const ReleaseUrl = "https://api.github.com/repos/OMetaVR/Distra-Desktop/releases/latest"
-const ReleaseUrlFallback = "https://api.github.com/repos/OMetaVR/Distra-Desktop/releases/latest"
-const InstallerReleaseUrl = "https://api.github.com/repos/OMetaVR/Distra-Installer/releases/latest"
-const InstallerReleaseUrlFallback = "https://api.github.com/repos/OMetaVR/Distra-Installer/releases/latest"
+const ReleaseUrl = "https://api.github.com/repos/Distra-client/Distra-Desktop/releases/latest"
+const ReleaseUrlFallback = "https://api.github.com/repos/Distra-client/Distra-Desktop/releases/latest"
+const InstallerReleaseUrl = "https://api.github.com/repos/Distra-client/Distra-Installer/releases/latest"
+const InstallerReleaseUrlFallback = "https://api.github.com/repos/Distra-client/Distra-Installer/releases/latest"
 
-var UserAgent = "DistraInstaller/" + buildinfo.InstallerGitHash + " (https://github.com/OMetaVR/Distra-Installer)"
+var UserAgent = "DistraInstaller/" + buildinfo.InstallerGitHash + " (https://github.com/Distra-client/Distra-Installer)"
 
-const SupportUrl = "https://github.com/OMetaVR/Distra-Desktop/issues"
+const SupportUrl = "https://github.com/Distra-client/Distra-Desktop/issues"
 
 var (
 	DiscordGreen        = color.RGBA{0, 133, 69, 0xff}

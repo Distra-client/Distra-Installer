@@ -46,7 +46,7 @@ func init() {
 }
 
 func GetInstallerDownloadLink() string {
-	const BaseUrl = "https://github.com/OMetaVR/Distra-Installer/releases/latest/download/"
+	const BaseUrl = "https://github.com/Distra-client/Distra-Installer/releases/latest/download/"
 	switch runtime.GOOS {
 	case "windows":
 		filename := Ternary(buildinfo.UiType == buildinfo.UiTypeCli, "DistraInstallerCli", "DistraInstaller")

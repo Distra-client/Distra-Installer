@@ -23,7 +23,7 @@ case "$(uname -m)" in
   *) binary="DistraInstallerCli-linux" ;;
 esac
 
-curl -sS "https://github.com/OMetaVR/Distra-Installer/releases/latest/download/$binary" \
+curl -sS "https://github.com/Distra-client/Distra-Installer/releases/latest/download/$binary" \
   --output "$outfile" \
   --location \
   --fail

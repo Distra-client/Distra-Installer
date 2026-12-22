@@ -1,4 +1,4 @@
-$link = "https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstallerCli.exe"
+$link = "https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstallerCli.exe"
 
 $outfile = "$env:TEMP\DistraInstallerCli.exe"
 
