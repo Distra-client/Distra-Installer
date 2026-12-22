@@ -94,7 +94,7 @@ jobs:
             matrix:
                 include:
                     - arch: amd64
-                      runner: macos-15-intel
+                      runner: macos-26-intel
                       dmg: DistraInstaller-x64.dmg
                     - arch: arm64
                       runner: macos-latest
